@@ -199,7 +199,7 @@ resource "coder_devcontainer" "repo" {
 module "vscode-web" {
   count          = data.coder_parameter.repo.value != "" ? data.coder_workspace.me.start_count : 0
   source         = "registry.coder.com/coder/vscode-web/coder"
-  version        = "~> 1.6"
+  version        = "~> 2.0"
   agent_id       = coder_devcontainer.repo[0].subagent_id
   folder         = "/workspaces/${local.repo_dir}"
   accept_license = true
